@@ -15,10 +15,72 @@ import { Orders } from './collections/Orders'
 import { Media } from './collections/Media'
 import { Reviews } from './collections/Reviews'
 import { revalidatePath } from 'next/cache'
+import { cloudinaryStorage } from 'payload-cloudinary'
 
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
+
+const databaseURI = process.env.DATABASE_URI
+
+if (!databaseURI) {
+	throw new Error('DATABASE_URI is required to connect Payload to MongoDB Atlas.')
+}
+
+const mongoURL = new URL(databaseURI)
+
+if (mongoURL.protocol !== 'mongodb:' && mongoURL.protocol !== 'mongodb+srv:') {
+	throw new Error('DATABASE_URI must use the mongodb:// or mongodb+srv:// protocol.')
+}
+
+const isPlaceholderValue = (value: string) =>
+	/<[^>]+>|your_|example|placeholder|replace_me|changeme/i.test(value)
+
+if (process.env.MONGO_USER) mongoURL.username = process.env.MONGO_USER
+if (process.env.MONGO_PASS) mongoURL.password = process.env.MONGO_PASS
+if (!mongoURL.pathname || mongoURL.pathname === '/') mongoURL.pathname = '/meka-crochet'
+
+if (
+	isPlaceholderValue(decodeURIComponent(mongoURL.username)) ||
+	isPlaceholderValue(decodeURIComponent(mongoURL.password))
+) {
+	throw new Error(
+		'DATABASE_URI contains placeholder credentials. Set real MongoDB credentials in DATABASE_URI or via MONGO_USER and MONGO_PASS.',
+	)
+}
+
+const rawCloudinaryUrl =
+	process.env.CLOUDINARY_URL || process.env.CLAUDINARY_URL
+const cloudinaryUrl = rawCloudinaryUrl?.replace(/^(?:CLOUDINARY_URL|CLAUDINARY_URL)=/i, '')
+const cloudinaryUrlMatch = cloudinaryUrl?.match(
+	/^cloudinary:\/\/([^:]+):([^@]+)@([^/?#]+)(?:[/?#]|$)/,
+)
+
+const cloudinaryConfig = {
+	cloud_name:
+		process.env.CLOUDINARY_CLOUD_NAME ||
+		process.env.CLAUDINARY_CLOUD_NAME ||
+		cloudinaryUrlMatch?.[3] ||
+		'',
+	api_key:
+		process.env.CLOUDINARY_API_KEY ||
+		process.env.CLAUDINARY_API_KEY ||
+		cloudinaryUrlMatch?.[1] ||
+		'',
+	api_secret:
+		process.env.CLOUDINARY_API_SECRET ||
+		process.env.CLAUDINARY_API_SECRET ||
+		cloudinaryUrlMatch?.[2] ||
+		'',
+}
+
+const hasPlaceholder = (value: string) => !value || isPlaceholderValue(value)
+
+if (Object.values(cloudinaryConfig).some(hasPlaceholder)) {
+	throw new Error(
+		'Cloudinary storage requires a real cloud name, API key, and API secret. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET, or provide a valid CLOUDINARY_URL.',
+	)
+}
 
 export default buildConfig({
 	admin: {
@@ -60,30 +122,23 @@ export default buildConfig({
 		outputFile: path.resolve(dirname, 'payload-types.ts'),
 	},
 	db: mongooseAdapter({
-		url: process.env.DATABASE_URI || 'mongodb://127.0.0.1:27017/meka-crochet',
+		url: mongoURL.toString(),
 	}),
 	sharp,
 	plugins: [
-		// payloadCloudPlugin(),
-		// cloudinaryStorage({
-		// 	config: {
-		// 		cloud_name: process.env.CLOUDINARY_CLOUD_NAME || '',
-		// 		api_key: process.env.CLOUDINARY_API_KEY || '',
-		// 		api_secret: process.env.CLOUDINARY_API_SECRET || '',
-		// 	},
-		// 	collections: {
-		// 		media: {
-		// 			// ✅ This forces the 'url' field to be the Cloudinary CDN link
-		// 			disablePayloadAccessControl: true,
-		// 		},
-		// 	},
-		// 	folder: 'payload-media',
-		// 	publicID: {
-		// 		enabled: true,
-		// 		useFilename: true,
-		// 		uniqueFilename: true, // This adds the "long number" suffix you like
-		// 	},
-		// }),
-		// storage-adapter-placeholder
+		cloudinaryStorage({
+			config: cloudinaryConfig,
+			collections: {
+				media: {
+					disablePayloadAccessControl: true,
+				},
+			},
+			folder: 'payload-media',
+			publicID: {
+				enabled: true,
+				useFilename: true,
+				uniqueFilename: true,
+			},
+		}),
 	],
 })

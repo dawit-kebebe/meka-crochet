@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Payload storage
+
+Payload stores application data in MongoDB using `DATABASE_URI`. `MONGO_USER` and
+`MONGO_PASS`, when set, replace the URI's username and password. If the URI does
+not specify a database, the application uses `meka-crochet`.
+
+The Payload `media` collection stores uploads in Cloudinary. Set
+`CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET`, or
+provide a complete `CLOUDINARY_URL` in the
+`cloudinary://<api_key>:<api_secret>@<cloud_name>` format. The existing
+`CLAUDINARY_URL`, `CLAUDINARY_API_KEY`, and `CLAUDINARY_API_SECRET` spellings
+are accepted for compatibility. Replace any placeholder values in `.env` with
+valid credentials; keep `.env` out of version control.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
