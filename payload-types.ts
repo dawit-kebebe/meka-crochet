@@ -136,6 +136,8 @@ export interface UserAuthOperations {
 export interface Product {
   id: string;
   title: string;
+  generateSlug?: boolean | null;
+  slug: string;
   description?: string | null;
   price: number;
   originalPrice?: number | null;
@@ -166,6 +168,7 @@ export interface Product {
 export interface Category {
   id: string;
   name: string;
+  generateSlug?: boolean | null;
   slug: string;
   description?: string | null;
   updatedAt: string;
@@ -259,6 +262,8 @@ export interface Media {
 export interface Ad {
   id: string;
   title: string;
+  generateSlug?: boolean | null;
+  slug: string;
   subtitle?: string | null;
   badge?: string | null;
   image?: (string | null) | Media;
@@ -464,6 +469,8 @@ export interface PayloadMigration {
  */
 export interface ProductsSelect<T extends boolean = true> {
   title?: T;
+  generateSlug?: T;
+  slug?: T;
   description?: T;
   price?: T;
   originalPrice?: T;
@@ -490,6 +497,7 @@ export interface ProductsSelect<T extends boolean = true> {
  */
 export interface CategoriesSelect<T extends boolean = true> {
   name?: T;
+  generateSlug?: T;
   slug?: T;
   description?: T;
   updatedAt?: T;
@@ -501,6 +509,8 @@ export interface CategoriesSelect<T extends boolean = true> {
  */
 export interface AdsSelect<T extends boolean = true> {
   title?: T;
+  generateSlug?: T;
+  slug?: T;
   subtitle?: T;
   badge?: T;
   image?: T;

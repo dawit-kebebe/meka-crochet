@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { createSlugField } from './slugField'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -14,12 +15,7 @@ export const Categories: CollectionConfig = {
       type: 'text',
       required: true,
     },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      index: true,
-    },
+    createSlugField('name', true),
     {
       name: 'description',
       type: 'textarea',

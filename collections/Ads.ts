@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { createSlugField } from './slugField'
 
 export const Ads: CollectionConfig = {
   slug: 'ads',
@@ -14,6 +15,7 @@ export const Ads: CollectionConfig = {
       type: 'text',
       required: true,
     },
+    createSlugField('title'),
     {
       name: 'subtitle',
       type: 'text',
