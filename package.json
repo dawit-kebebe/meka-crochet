@@ -11,28 +11,28 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "^3.87.0",
-    "@payloadcms/next": "^3.87.0",
-    "@payloadcms/richtext-lexical": "^3.87.0",
+    "@payloadcms/db-mongodb": "^3.94.2",
+    "@payloadcms/next": "^3.94.2",
+    "@payloadcms/richtext-lexical": "^3.94.2",
     "flowbite-react": "^0.12.17",
-    "next": "16.3.0",
-    "payload": "^3.87.0",
+    "next": "16.5.0",
+    "payload": "^3.94.2",
     "payload-cloudinary": "^2.4.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "sharp": "^0.35.3",
-    "swiper": "^14.0.7"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sharp": "^0.35.6",
+    "swiper": "^14.5.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@types/telegram-web-app": "^9.6.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.3.0",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/telegram-web-app": "^10.1.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
   },
-  "packageManager": "pnpm@11.11.0"
+  "packageManager": "pnpm@12.26.0"
 }
