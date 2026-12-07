@@ -25,7 +25,7 @@ const NewProducts = () => {
         const fetchNewProducts = async () => {
             setLoading(true);
             try {
-                const res = await fetch('/api/products?category=new-products&limit=10');
+                const res = await fetch('/api/store/products?category=new-products&limit=10');
                 const data = await res.json();
                 if (data.docs) {
                     setProducts(data.docs.map((doc: Product) => formatProduct(doc)));

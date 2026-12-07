@@ -24,7 +24,7 @@ export default function SearchClient() {
         search: search.trim(),
         category: cat,
       })
-      const res = await fetch(`/api/products?${params.toString()}`)
+      const res = await fetch(`/api/store/products?${params.toString()}`)
       const data = await res.json()
 
       if (data.docs) {

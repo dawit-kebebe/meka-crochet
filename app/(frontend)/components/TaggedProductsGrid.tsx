@@ -29,7 +29,7 @@ const TaggedProductsGrid = () => {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const res = await fetch('/api/categories');
+                const res = await fetch('/api/store/categories');
                 const data = await res.json();
                 if (data.docs && data.docs.length > 0) {
                     const fetchedCats: CategoryItem[] = data.docs.map((doc: Category) => ({
@@ -56,7 +56,7 @@ const TaggedProductsGrid = () => {
                 page: String(pageNum),
                 limit: '8',
             });
-            const res = await fetch(`/api/products?${params.toString()}`);
+            const res = await fetch(`/api/store/products?${params.toString()}`);
             const data = await res.json();
             if (data.docs) {
                 const docs: ProductItem[] = data.docs.map((doc: Product) => formatProduct(doc));

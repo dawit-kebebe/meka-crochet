@@ -29,7 +29,7 @@ const Slider = () => {
     useEffect(() => {
         const fetchAds = async () => {
             try {
-                const res = await fetch('/api/ads');
+                const res = await fetch('/api/store/ads');
                 const data = await res.json();
                 if (data.docs && data.docs.length > 0) {
                     setSlides(data.docs.map((doc: Ad) => {

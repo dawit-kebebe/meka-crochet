@@ -30,7 +30,7 @@ const SearchForm: React.FC<SearchFormProps> = ({
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const res = await fetch('/api/categories');
+                const res = await fetch('/api/store/categories');
                 const data = await res.json();
                 if (data.docs) {
                     setCategories(data.docs.map((doc: Category) => ({

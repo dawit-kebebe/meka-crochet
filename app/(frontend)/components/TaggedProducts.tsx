@@ -29,7 +29,7 @@ const TaggedProducts = () => {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const res = await fetch('/api/categories');
+                const res = await fetch('/api/store/categories');
                 const data = await res.json();
                 if (data.docs && data.docs.length > 0) {
                     const fetchedCats: CategoryItem[] = data.docs.map((doc: Category) => ({
@@ -52,7 +52,7 @@ const TaggedProducts = () => {
         const fetchTaggedProducts = async () => {
             setLoading(true);
             try {
-                const res = await fetch(`/api/products?category=${activeTab}&limit=10`);
+                const res = await fetch(`/api/store/products?category=${activeTab}&limit=10`);
                 const data = await res.json();
                 if (data.docs) {
                     setProducts(data.docs.map((doc: Product) => formatProduct(doc)));
